@@ -90,19 +90,35 @@
     dpr: 1,
   };
 
-  /** Any CSS colour to [r, g, b] in 0..1, using a 1×1 canvas. */
+  /**
+   * CSS colour to [r, g, b] in 0..1. Hex and rgb() are parsed directly (no canvas read, so privacy
+   * settings that scramble canvas data can't break it); other names go through computed style.
+   */
   function rgb(color) {
-    const c = document.createElement('canvas').getContext('2d');
-    c.fillStyle = '#000';
-    c.fillStyle = color;
-    c.fillRect(0, 0, 1, 1);
-    const d = c.getImageData(0, 0, 1, 1).data;
-    return [d[0] / 255, d[1] / 255, d[2] / 255];
+    let c = String(color).trim();
+    if (!/^#|^rgb/i.test(c)) {
+      const probe = document.createElement('i');
+      probe.style.color = c;
+      document.body.append(probe);
+      c = getComputedStyle(probe).color;
+      probe.remove();
+    }
+    const hex = /^#([\da-f]{3,8})$/i.exec(c);
+    if (hex) {
+      let h = hex[1];
+      if (h.length <= 4) h = [...h].map((x) => x + x).join('');
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+    }
+    const nums = c.match(/[\d.]+%?/g);
+    if (nums && nums.length >= 3) {
+      return nums.slice(0, 3).map((n) => (n.endsWith('%') ? parseFloat(n) / 100 : parseFloat(n) / 255));
+    }
+    return [0.5, 0.5, 0.5];
   }
 
   /**
    * Start a dot field on a canvas. The canvas is sized to its CSS box; style it (e.g.
-   * position: fixed; inset: 0; z-index: -1) and the field follows. Returns a controller, or null
+   * position: fixed; inset: 0; z-index: 0) and the field follows. Returns a controller, or null
    * when WebGL isn't available (leave a CSS background as the fallback).
    * @param {HTMLCanvasElement} canvas
    * @param {Partial<typeof DEFAULTS>} [options]
