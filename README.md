@@ -11,8 +11,10 @@ browser).
 Add a canvas, size it with CSS, and start the field:
 
 ```html
-<canvas id="field" style="position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%"></canvas>
+<canvas id="field" style="position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%"></canvas>
 ```
+
+Give your page content `position: relative; z-index: 1` so it sits above the canvas.
 
 ```js
 import { dotField } from './dot-field.js';

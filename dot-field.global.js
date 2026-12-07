@@ -122,7 +122,10 @@
     gl.attachShader(prog, shader(gl.VERTEX_SHADER, VERT));
     gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FRAG));
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.error('dot-field: shader failed', gl.getProgramInfoLog(prog));
+      return null;
+    }
     gl.useProgram(prog);
 
     // One triangle that covers the whole screen.
