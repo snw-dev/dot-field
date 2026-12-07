@@ -1,0 +1,26 @@
+{
+  "name": "dot-field",
+  "version": "1.0.0",
+  "description": "A calm, living dot-grid background with a running signal dot. One small file, plain WebGL, no dependencies.",
+  "type": "module",
+  "main": "dot-field.js",
+  "module": "dot-field.js",
+  "files": [
+    "dot-field.js",
+    "dot-field.global.js"
+  ],
+  "keywords": [
+    "background",
+    "webgl",
+    "shader",
+    "dots",
+    "grid",
+    "animation"
+  ],
+  "homepage": "https://snw.com.au/demos/dot-field",
+  "author": "SNW Labs (https://snw.com.au)",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
