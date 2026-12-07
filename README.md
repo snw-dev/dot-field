@@ -72,4 +72,4 @@ It's custom code: one small WebGL shader, with no libraries.
 
 ## Licence
 
-MIT. See `LICENSE`. Made by [SNW Labs](https://snw.com.au).
+MIT. See `LICENSE`. Made by [SNW Labs](https://snw.com.au). Co-author: [bellidux-dev](https://github.com/bellidux-dev).
