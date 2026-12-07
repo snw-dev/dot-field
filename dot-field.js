@@ -67,7 +67,10 @@ void main() {
 const DEFAULTS = {
   /** Background, dot and signal colours (any CSS colour). */
   colors: { background: '#fafaf9', dots: '#d6d3d1', accent: '#ff4b26' },
-  /** Optional colours for dark mode; used while the system is set to dark. */
+  /**
+   * Optional colours for dark mode; used while the system is set to dark.
+   * @type {{ background: string, dots: string, accent: string } | null}
+   */
   darkColors: null,
   /** Distance between dots, in CSS pixels. */
   cell: 24,
